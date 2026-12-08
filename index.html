@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101d2b" />
+  <meta name="description" content="Krishna Reddy P — Full Stack Developer building practical web applications with React, Python, Django REST Framework, and SQL." />
+  <title>Krishna Reddy P | Full Stack Developer</title>
+  <style>
+    :root { --navy:#101d2b; --navy2:#172a3d; --paper:#f5f7fa; --white:#fff; --ink:#172235; --muted:#5d6b7d; --line:#dce3ea; --accent:#46c4a0; --blue:#87c7ff; --shadow:0 14px 38px #12243a12; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:88px; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.65 Inter, "Segoe UI", system-ui, sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    button,input,textarea { font:inherit; }
+    a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px solid #157c68; outline-offset:3px; }
+    .container { width:min(1120px,calc(100% - 42px)); margin-inline:auto; }
+    .site-header { position:sticky; z-index:20; top:0; background:#101d2bf2; color:#fff; border-bottom:1px solid #ffffff18; backdrop-filter:blur(14px); }
+    .nav-inner { min-height:70px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { flex:none; color:#fff; font-size:19px; font-weight:850; letter-spacing:-.04em; }
+    .brand span { color:var(--accent); }
+    nav { display:flex; align-items:center; gap:clamp(12px,2vw,26px); }
+    nav a { color:#d4dce6; font-size:13px; font-weight:650; white-space:nowrap; transition:color .18s; }
+    nav a:hover { color:var(--accent); }
+    nav .resume-link { padding:8px 13px; color:#101d2b; background:var(--accent); border-radius:7px; }
+    nav .resume-link:hover { color:#101d2b; background:#70d9bb; }
+    .hero { overflow:hidden; background:radial-gradient(ellipse at 83% 48%,#24465c 0,transparent 42%),linear-gradient(120deg,#101d2b,#172a3d); color:#fff; }
+    .hero-grid { display:grid; grid-template-columns:1.25fr .75fr; align-items:center; gap:60px; min-height:505px; padding-block:64px; }
+    .eyebrow { margin:0 0 10px; color:var(--accent); font-size:13px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+    h1 { max-width:740px; margin:0; font-size:clamp(38px,6vw,66px); line-height:1.06; letter-spacing:-.055em; }
+    h1 span { display:block; margin-top:8px; color:var(--blue); }
+    .hero-copy { max-width:640px; margin:22px 0 27px; color:#cad4df; font-size:17px; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:11px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:10px 17px; border:1px solid transparent; border-radius:7px; font-weight:750; font-size:14px; transition:transform .18s,background .18s; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-primary { color:#102238; background:var(--accent); }
+    .btn-primary:hover { background:#6bd4b5; }
+    .btn-ghost { border-color:#ffffff55; color:#fff; background:#ffffff09; }
+    .btn-ghost:hover { background:#ffffff18; }
+    .portrait-shell { justify-self:center; position:relative; width:min(310px,100%); aspect-ratio:1; padding:12px; border:1px solid #82cbb055; border-radius:28px; background:linear-gradient(145deg,#a5e7d555,#86c7ff15); transform:rotate(0deg); }
+    .portrait { width:100%; height:100%; display:block; object-fit:cover; border-radius:19px; }
+    section { padding:76px 0; }
+    .section-heading { margin-bottom:28px; }
+    .section-kicker { margin:0 0 4px; color:#218a71; font-size:12px; font-weight:850; letter-spacing:.15em; text-transform:uppercase; }
+    h2 { margin:0; color:var(--navy); font-size:clamp(28px,4vw,38px); line-height:1.2; letter-spacing:-.04em; }
+    .section-lead { max-width:760px; margin:11px 0 0; color:var(--muted); }
+    .about { background:#fff; }
+    .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:28px 0 48px; }
+    .stat-card { padding:20px 22px; border:1px solid var(--line); border-radius:11px; background:#fbfcfd; }
+    .stat-num { color:#157c68; font-size:34px; font-weight:850; line-height:1.1; letter-spacing:-.04em; }
+    .stat-label { margin-top:7px; color:var(--muted); font-size:13px; }
+    .sub-heading { margin:0 0 16px; color:var(--navy); font-size:20px; letter-spacing:-.02em; }
+    .education { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    .edu-card { display:flex; justify-content:space-between; gap:18px; padding:18px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+    .edu-period { color:#218a71; font-size:12px; font-weight:800; }
+    .edu-title { margin-top:4px; color:var(--navy); font-weight:800; }
+    .edu-place { margin-top:2px; color:var(--muted); font-size:13px; }
+    .edu-score { align-self:flex-start; flex:none; padding:5px 9px; border-radius:6px; background:#e7f5f0; color:#196c5d; font-size:12px; font-weight:800; }
+    .skills { background:#edf2f5; }
+    .skills-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:16px; }
+    .skill-panel { padding:22px; border:1px solid var(--line); border-radius:11px; background:#fff; }
+    .skill-panel h3 { margin:0 0 14px; color:var(--navy); font-size:16px; }
+    .skill-groups { display:grid; gap:14px; }
+    .skill-label { margin:0 0 8px; color:var(--muted); font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip { display:inline-flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid #dce7e4; border-radius:7px; background:#f5faf8; color:#243b45; font-size:12px; font-weight:700; }
+    .chip-logo { display:block; width:24px; height:24px; flex:none; object-fit:contain; }
+    .soft-chip { background:#f6f8fb; border-color:#e2e8ef; }
+    .projects { background:#fff; }
+    .projects-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .project-card { display:flex; min-height:100%; flex-direction:column; padding:22px; border:1px solid var(--line); border-radius:12px; background:#fff; box-shadow:var(--shadow); transition:transform .2s,box-shadow .2s; }
+    .project-card:hover { transform:translateY(-4px); box-shadow:0 20px 42px #12243a19; }
+    .project-top { display:flex; justify-content:space-between; align-items:flex-start; gap:15px; }
+    .project-number { color:#268c75; font:800 11px/1 ui-monospace,monospace; letter-spacing:.1em; }
+    .project-card h3 { margin:7px 0 6px; color:var(--navy); font-size:22px; letter-spacing:-.03em; }
+    .project-desc { margin:4px 0 12px; color:var(--muted); font-size:14px; }
+    .project-bullets { display:grid; gap:6px; margin:0 0 16px; padding-left:19px; color:#415066; font-size:13px; }
+    .stack-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-top:2px; }
+    .stack-tag { padding:5px 8px; border:1px solid #dfe7ed; border-radius:5px; color:#506070; background:#f7f9fb; font-size:11px; font-weight:700; }
+    .card-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+    .card-actions .btn { min-height:38px; padding:8px 12px; font-size:12px; }
+    .card-actions .btn-ghost { border-color:#cad5de; color:#263b4c; background:#fff; }
+    .card-actions .btn-ghost:hover { background:#f3f7f9; }
+    .certifications { padding-top:0; background:#fff; }
+    .github-stats { padding:58px 0; background:#edf2f5; }
+    .github-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .github-stat { padding:18px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+    .github-stat b { display:block; color:#157c68; font-size:30px; line-height:1.1; }
+    .github-stat span { color:var(--muted); font-size:12px; }
+    .github-note { margin:13px 0 0; color:var(--muted); font-size:12px; }
+    .cert-list { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .cert-item { display:flex; gap:12px; align-items:center; padding:13px 15px; border:1px solid var(--line); border-radius:8px; background:#fbfcfd; }
+    .cert-icon { display:grid; width:31px; height:31px; flex:none; place-items:center; border-radius:8px; background:#e5f5ef; color:#168068; font-weight:900; }
+    .cert-name { color:var(--navy); font-size:13px; font-weight:800; }
+    .cert-issuer { color:var(--muted); font-size:11px; }
+    .contact { color:#fff; background:linear-gradient(125deg,#101d2b,#172a3d); }
+    .contact h2 { color:#fff; }.contact .section-lead { color:#bdc9d4; }
+    .contact-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:18px; margin-top:25px; }
+    .contact-card,.form-card { padding:22px; border:1px solid #ffffff24; border-radius:11px; background:#ffffff08; }
+    .contact-row { display:grid; grid-template-columns:105px 1fr; gap:12px; padding:12px 0; border-bottom:1px solid #ffffff18; }
+    .contact-row:last-child { border-bottom:0; }
+    .contact-label { color:#99aabc; font-size:12px; font-weight:700; }
+    .contact-val { color:#e6f0f5; font-size:13px; overflow-wrap:anywhere; }
+    .contact-val:hover { color:var(--accent); }
+    .field { margin-bottom:13px; }
+    .field label { display:block; margin-bottom:5px; color:#d7e0e7; font-size:12px; font-weight:700; }
+    .field input,.field textarea { width:100%; padding:10px 11px; border:1px solid #ffffff2b; border-radius:6px; background:#0e1925; color:#fff; }
+    .field input::placeholder,.field textarea::placeholder { color:#8b99a9; }
+    .field textarea { resize:vertical; }
+    .form-status { min-height:22px; margin:8px 0 0; color:#a9e7d4; font-size:12px; }
+    footer { padding:20px 0; color:#a8b7c5; background:#0c1722; font-size:12px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:12px; }
+    .footer-inner a { color:#cde1e4; }
+    @media(max-width:850px) {
+      .nav-inner { align-items:flex-start; flex-direction:column; gap:7px; padding-block:12px; }
+      nav { width:100%; overflow-x:auto; padding:3px 1px 7px; }
+      .hero-grid { gap:30px; min-height:440px; }
+      .portrait-shell { width:min(260px,100%); }
+    }
+    @media(max-width:620px) {
+      .container { width:min(100% - 30px,1120px); }
+      section { padding:58px 0; }
+      .hero-grid { grid-template-columns:1fr; gap:26px; padding-block:48px; }
+      .hero-copy { font-size:15px; }
+      .portrait-shell { width:210px; justify-self:start; }
+      .stats-grid { grid-template-columns:1fr; gap:9px; margin:22px 0 36px; }
+      .stat-card { display:flex; align-items:center; gap:15px; padding:14px 16px; }
+      .stat-num { min-width:72px; font-size:27px; }
+      .stat-label { margin:0; }
+      .education,.skills-grid,.projects-grid,.cert-list,.contact-grid,.github-grid { grid-template-columns:1fr; }
+      .edu-card { flex-direction:column; gap:10px; }
+      .edu-score { align-self:flex-start; }
+      .footer-inner { flex-direction:column; }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">Krishna<span>.dev</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">About Me</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+        <a href="Krishna_Reddy_Resume.pdf" class="resume-link" target="_blank" rel="noopener noreferrer">Resume ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Hello, I am</p>
+          <h1>Krishna Reddy P<span>Full Stack Developer</span></h1>
+          <p class="hero-copy">Full Stack Developer with hands-on experience building web applications using modern frontend and backend technologies. Skilled in developing responsive user interfaces, creating APIs, and working with databases. Focused on writing reliable code and delivering practical solutions.</p>
+          <div class="btn-row"><a href="Krishna_Reddy_Resume.pdf" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View Resume ↗</a><a href="Krishna_Reddy_Resume.pdf" class="btn btn-ghost" download>Download Resume ↓</a></div>
+        </div>
+        <div class="portrait-shell"><img class="portrait" src="assets/profile.webp" alt="Portrait of Krishna Reddy P"></div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container">
+        <div class="section-heading"><p class="section-kicker">A little about me</p><h2>About Me</h2><p class="section-lead">I build responsive web applications from interface to API. My projects use React on the frontend and Python with Django REST Framework on the backend, with a focus on secure workflows and practical features.</p></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-num">2</div><div class="stat-label">Full stack web applications built</div></article>
+          <article class="stat-card"><div class="stat-num">7.51</div><div class="stat-label">B.Tech CGPA · Computer Science and Data Science</div></article>
+          <article class="stat-card"><div class="stat-num">4</div><div class="stat-label">Certifications currently listed</div></article>
+        </div>
+        <h3 class="sub-heading">Education</h3>
+        <div class="education">
+          <article class="edu-card"><div><div class="edu-period">2022 – 2026</div><div class="edu-title">B.Tech in Computer Science and Engineering (Data Science)</div><div class="edu-place">BVSR Engineering College, JNTUK</div></div><div class="edu-score">CGPA 7.51</div></article>
+          <article class="edu-card"><div><div class="edu-period">2020 – 2022</div><div class="edu-title">Intermediate (MPC)</div><div class="edu-place">Sri Saraswathi Junior College, Ongole</div></div><div class="edu-score">CGPA 9.1</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <div class="container">
+        <div class="section-heading"><p class="section-kicker">Tools I use</p><h2>Skills</h2><p class="section-lead">Technologies and tools used to build the projects below, from responsive interfaces to authenticated APIs and database-backed features.</p></div>
+        <div class="skills-grid">
+          <article class="skill-panel"><h3>Technical skills</h3><div class="skill-groups">
+            <div><p class="skill-label">Languages</p><div class="chips"><span class="chip"><img class="chip-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy">Python</span><span class="chip"><img class="chip-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" loading="lazy">JavaScript</span><span class="chip soft-chip">SQL</span></div></div>
+            <div><p class="skill-label">Frontend</p><div class="chips"><span class="chip"><img class="chip-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy">React</span><span class="chip"><img class="chip-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" alt="" loading="lazy">Vite</span><span class="chip"><img class="chip-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" loading="lazy">HTML5</span><span class="chip"><img class="chip-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" loading="lazy">CSS3</span><span class="chip soft-chip">Responsive UI</span></div></div>
+            <div><p class="skill-label">Backend &amp; databases</p><div class="chips"><span class="chip"><img class="chip-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" alt="" loading="lazy">Django</span><span class="chip"><img class="chip-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/djangorest/djangorest-plain.svg" alt="" loading="lazy">Django REST Framework</span><span class="chip soft-chip">JWT Authentication</span><span class="chip"><img class="chip-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" loading="lazy">PostgreSQL</span><span class="chip"><img class="chip-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" alt="" loading="lazy">SQLite</span></div></div>
+          </div></article>
+          <article class="skill-panel"><h3>Tools &amp; strengths</h3><div class="skill-groups">
+            <div><p class="skill-label">Tools</p><div class="chips"><span class="chip"><img class="chip-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" loading="lazy">Git</span><span class="chip"><img class="chip-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="" loading="lazy">GitHub</span><span class="chip"><img class="chip-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swagger/swagger-original.svg" alt="" loading="lazy">Swagger</span><span class="chip"><img class="chip-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="" loading="lazy">Postman</span><span class="chip"><img class="chip-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="" loading="lazy">VS Code</span><span class="chip"><img class="chip-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg" alt="" loading="lazy">Vercel</span></div></div>
+            <div><p class="skill-label">Ways of working</p><div class="chips"><span class="chip soft-chip">Problem solving</span><span class="chip soft-chip">Communication</span><span class="chip soft-chip">Teamwork</span><span class="chip soft-chip">Adaptability</span><span class="chip soft-chip">Attention to detail</span></div></div>
+          </div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-heading"><p class="section-kicker">Selected work</p><h2>Projects</h2><p class="section-lead">Two full stack applications featuring authentication, REST APIs, useful workflows, and responsive interfaces.</p></div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-top"><div><div class="project-number">PROJECT 01</div><h3>Task Manager</h3></div><span aria-hidden="true">▦</span></div>
+            <p class="project-desc">Task management app with CRUD workflows, search, filtering, sorting, a drag and drop Kanban board, and dashboard charts.</p>
+            <ul class="project-bullets"><li>JWT authentication with private, per-user tasks and categories.</li><li>Responsive UI with saved light and dark themes, loading states, and notifications.</li><li>Django REST APIs, PostgreSQL integration, and Swagger documentation.</li></ul>
+            <div class="stack-tags"><span class="stack-tag">React</span><span class="stack-tag">JavaScript</span><span class="stack-tag">Python</span><span class="stack-tag">Django REST</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">JWT</span></div>
+            <div class="card-actions"><a href="https://github.com/krishnareddy8896-a11y/Task-Manager" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub ↗</a><a href="https://task-manager-kssa.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Demo ↗</a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><div><div class="project-number">PROJECT 02</div><h3>MedEase · Online Pharmacy</h3></div><span aria-hidden="true">＋</span></div>
+            <p class="project-desc">Online pharmacy built with React, Django REST Framework, and SQLite, with customer and pharmacy workflows.</p>
+            <ul class="project-bullets"><li>JWT authentication and role-based access for visitors, customers, and pharmacy users.</li><li>REST APIs with pagination, filtering, search, and sorting.</li><li>Order snapshots retain medicine prices and details on past bills; pharmacy sales dashboard.</li></ul>
+            <div class="stack-tags"><span class="stack-tag">React</span><span class="stack-tag">Vite</span><span class="stack-tag">Python</span><span class="stack-tag">Django REST</span><span class="stack-tag">SQLite</span><span class="stack-tag">JWT</span></div>
+            <div class="card-actions"><a href="https://github.com/krishnareddy8896-a11y/Madease" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub ↗</a><a href="https://madease-c2re.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Demo ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="certifications" aria-labelledby="certHeading">
+      <div class="container"><div class="section-heading"><p class="section-kicker">Learning</p><h2 id="certHeading">Certifications</h2><p class="section-lead">Selected coursework and credentials listed in my portfolio.</p></div>
+        <div class="cert-list">
+          <article class="cert-item"><span class="cert-icon">✓</span><div><div class="cert-name">JavaScript Essentials</div><div class="cert-issuer">Cisco Networking Academy</div></div></article>
+          <article class="cert-item"><span class="cert-icon">✓</span><div><div class="cert-name">Python 101 for Data Science</div><div class="cert-issuer">IBM Developer Skills Network</div></div></article>
+          <article class="cert-item"><span class="cert-icon">✓</span><div><div class="cert-name">Python &amp; Pandas</div><div class="cert-issuer">Kaggle Learn</div></div></article>
+          <article class="cert-item"><span class="cert-icon">✓</span><div><div class="cert-name">Intro &amp; Intermediate Machine Learning</div><div class="cert-issuer">Kaggle Learn</div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="github-stats" id="github-stats" aria-labelledby="githubHeading">
+      <div class="container"><div class="section-heading"><p class="section-kicker">Open source</p><h2 id="githubHeading">GitHub Stats</h2><p class="section-lead">Public profile numbers loaded from GitHub, so these stay tied to the real account.</p></div>
+        <div class="github-grid" aria-live="polite">
+          <article class="github-stat"><b id="repoCount">—</b><span>Public repositories</span></article>
+          <article class="github-stat"><b id="starCount">—</b><span>Stars across public repositories</span></article>
+          <article class="github-stat"><b id="followerCount">—</b><span>Followers</span></article>
+        </div>
+        <p class="github-note" id="githubNote">Loading public profile data… <a href="https://github.com/krishnareddy8896-a11y" target="_blank" rel="noopener noreferrer">View GitHub profile ↗</a></p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-heading"><p class="section-kicker">Get in touch</p><h2>Contact</h2><p class="section-lead">Open to Full Stack Developer roles and internships. Reach out any time.</p></div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-row"><span class="contact-label">Email</span><a href="mailto:krishnareddy8896@gmail.com" class="contact-val">krishnareddy8896@gmail.com</a></div>
+            <div class="contact-row"><span class="contact-label">Phone</span><a href="tel:+918247250308" class="contact-val">+91 82472 50308</a></div>
+            <div class="contact-row"><span class="contact-label">Location</span><span class="contact-val">Andhra Pradesh, India</span></div>
+            <div class="contact-row"><span class="contact-label">LinkedIn</span><a href="https://www.linkedin.com/in/krishna-reddy-p-0914782b6/" target="_blank" rel="noopener noreferrer" class="contact-val">linkedin.com/in/krishna-reddy-p ↗</a></div>
+            <div class="contact-row"><span class="contact-label">GitHub</span><a href="https://github.com/krishnareddy8896-a11y" target="_blank" rel="noopener noreferrer" class="contact-val">github.com/krishnareddy8896-a11y ↗</a></div>
+            
+          </div>
+          <form class="form-card" id="contactForm">
+            <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Your name" required /></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@example.com" required /></div>
+            <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="4" placeholder="Tell me about an opportunity or project..." required></textarea></div>
+            <button type="submit" class="btn btn-primary">Send Message ↗</button><p class="form-status" id="formStatus" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><span>Krishna Reddy P · Full Stack Developer</span><a href="#home">Back to top ↑</a></div></footer>
+  <script>
+    async function loadGithubStats() {
+      const username = 'krishnareddy8896-a11y';
+      const note = document.getElementById('githubNote');
+      try {
+        const profileResponse = await fetch(`https://api.github.com/users/${username}`, { headers: { Accept: 'application/vnd.github+json' } });
+        if (!profileResponse.ok) throw new Error('Profile unavailable');
+        const profile = await profileResponse.json();
+        let reposUrl = `https://api.github.com/users/${username}/repos?per_page=100&sort=updated`;
+        let stars = 0;
+        let pages = 0;
+        while (reposUrl && pages < 15) {
+          const reposResponse = await fetch(reposUrl, { headers: { Accept: 'application/vnd.github+json' } });
+          if (!reposResponse.ok) throw new Error('Repositories unavailable');
+          const repos = await reposResponse.json();
+          stars += repos.reduce((total, repo) => total + repo.stargazers_count, 0);
+          const linkHeader = reposResponse.headers.get('Link') || '';
+          const next = linkHeader.match(/<([^>]+)>;\s*rel="next"/);
+          reposUrl = next ? next[1] : '';
+          pages++;
+        }
+        document.getElementById('repoCount').textContent = profile.public_repos.toLocaleString();
+        document.getElementById('starCount').textContent = stars.toLocaleString();
+        document.getElementById('followerCount').textContent = profile.followers.toLocaleString();
+        note.innerHTML = `Live public profile data · <a href="${profile.html_url}" target="_blank" rel="noopener noreferrer">View GitHub profile ↗</a>`;
+      } catch {
+        document.querySelectorAll('.github-stat b').forEach(el => { el.textContent = '—'; });
+        note.innerHTML = `GitHub could not load the live numbers right now · <a href="https://github.com/${username}" target="_blank" rel="noopener noreferrer">Open my profile ↗</a>`;
+      }
+    }
+    loadGithubStats();
+    const form = document.getElementById('contactForm');
+    const statusEl = document.getElementById('formStatus');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      window.location.href = `mailto:krishnareddy8896@gmail.com?subject=${subject}&body=${body}`;
+      statusEl.textContent = 'Opening your mail app with the message details.';
+    });
+  </script>
+</body>
+</html>
